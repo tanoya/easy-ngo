@@ -1,0 +1,52 @@
+# 服务器配置
+server:
+  host: ""
+  port: 8080
+  mode: "release"
+  enabledMetrics: false
+  enabledTracer: false
+  readTimeout: 30s
+  writeTimeout: 30s
+  readHeaderTimeout: 10s
+  idleTimeout: 120s
+  maxHeaderBytes: 1048576
+
+# 日志配置
+logger:
+  format: "json"
+  level: "info"
+  path: "./logs"
+  errorPath: "./logs"
+  fileName: "app"
+  maxAge: 7
+  maxBackups: 7
+  maxSize: 1024
+  compress: false
+  console: true
+  suffix: "log"
+  errorSuffix: "error.log"
+  errlogLevel: "error"
+  writableCaller: true
+  writableStack: false
+  addCallerSkip: 1
+  timeKey: "time"
+  levelKey: "level"
+  nameKey: "logger"
+  callerKey: "file"
+  functionKey: "func"
+  messageKey: "msg"
+  stacktraceKey: "stack"
+
+# 指标配置 (可选)
+# metrics:
+#   namespace: ""
+#   subsystem: ""
+#   path: "/metrics"
+#   addr: ":8888"
+
+# 链路追踪配置 (可选)
+# tracer:
+#   sampleRate: 1.0
+#   exporterName: "stdout"
+#   exporterEndpoint: ""
+#   serviceName: "quickstart-demo"

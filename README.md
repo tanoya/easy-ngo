@@ -48,7 +48,80 @@ easy-ngo/
 
 ## 快速开始
 
-### 安装
+### 方式一：使用 CLI 脚手架工具（推荐）
+
+ngo CLI 工具可以快速生成标准化的项目结构，并自动配置所需的插件。
+
+#### 安装 CLI 工具
+
+```bash
+go install github.com/NetEase-Media/easy-ngo/cmd/ngo@latest
+```
+
+#### 创建项目
+
+```bash
+# 创建基础项目
+ngo new myproject
+
+# 创建带 Redis 的项目
+ngo new myproject --with redis
+
+# 创建带 Redis 和 GORM 的项目
+ngo new myproject --with redis --with gorm
+
+# 或者用逗号分隔
+ngo new myproject --with redis,gorm
+
+# 创建带所有常用插件的项目
+ngo new myproject --with redis,gorm,kafka
+
+# 指定模块名和输出目录
+ngo new myproject -m github.com/myorg/myproject -o ./projects/myproject
+```
+
+#### 查看可用插件
+
+```bash
+ngo list
+```
+
+可用插件：
+- `gin` - HTTP 服务器 (默认包含)
+- `redis` - Redis 客户端
+- `gorm` - GORM 数据库 ORM
+- `kafka` - Kafka 消息队列
+- `memcache` - Memcache 缓存
+- `zookeeper` - ZooKeeper 服务发现
+
+#### 生成的项目结构
+
+```
+myproject/
+├── cmd/
+│   └── main.go          # 程序入口
+├── config/
+│   └── app.yaml         # 配置文件
+├── internal/
+│   ├── handler/         # HTTP 处理器
+│   ├── service/         # 业务逻辑
+│   ├── repository/      # 数据访问
+│   ├── model/           # 数据模型
+│   └── plugins.go       # 插件初始化
+├── Makefile
+├── go.mod
+└── README.md
+```
+
+#### 运行项目
+
+```bash
+cd myproject
+go mod tidy
+go run cmd/main.go -c config/app.yaml
+```
+
+### 方式二：手动安装
 
 ```bash
 go get github.com/NetEase-Media/easy-ngo
